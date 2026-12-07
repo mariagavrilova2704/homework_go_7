@@ -4,6 +4,18 @@ package simplesort
 // BubbleSort сортирует values по возрастанию обменом соседних элементов.
 func BubbleSort(values []int) {
 	// TODO: задача 05.1; контракт и подсказка — в docs/.
+	for end := len(values) - 1; end > 0; end-- {
+		swapped := false
+		for i := 0; i < end; i++ {
+			if values[i] > values[i+1] {
+				values[i], values[i+1] = values[i+1], values[i]
+				swapped = true
+			}
+		}
+		if !swapped {
+			break
+		}
+	}
 }
 
 // SelectionSort сортирует values, выбирая минимум для каждой позиции.
